@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fire Extinguisher Robot - Official Electrical Schematic</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  .header-bar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #b91c1c 100%);
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .header-bar h1 {
+    margin: 0;
+    font-size: 16pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .header-bar .subtitle {
+    font-size: 9.5pt;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .header-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .pill {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  .schematic-frame {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 6px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  h2 {
+    color: #0f172a;
+    font-size: 12.5pt;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-top: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 16px;
+    background: #dc2626;
+    border-radius: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.5pt;
+  }
+  th, td {
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .card h3 {
+    margin: 0 0 6px 0;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .callout {
+    border-left: 4px solid #3b82f6;
+    background: #eff6ff;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0;
+    font-size: 8.5pt;
+  }
+  .callout.danger {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+  }
+  .callout.warning {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+  }
+
+  .doc-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+    margin-top: 10px;
+    font-size: 7.5pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: VECTOR SCHEMATIC ================= -->
+<div class="header-bar">
+  <div>
+    <h1>FIRE EXTINGUISHER ROBOT - OFFICIAL SCHEMATIC DIAGRAM</h1>
+    <div class="subtitle">Complete Electrical Interconnection &amp; Circuit Architecture &bull; Rev 2.4</div>
+  </div>
+  <div class="header-pills">
+    <span class="pill">Arduino Uno R3</span>
+    <span class="pill">L298N Driver</span>
+    <span class="pill">SG90 Servo</span>
+    <span class="pill">5V Relay + Pump</span>
+  </div>
+</div>
+
+<div class="schematic-frame">
+  <!-- Crisp Vector Schematic SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 560" width="100%" height="470" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <!-- Grid Pattern -->
+      <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f8fafc" stroke-width="1"/>
+      </pattern>
+      <!-- Junction Dots -->
+      <circle id="dot" r="4" fill="#0f172a"/>
+      <circle id="dot-red" r="4.5" fill="#dc2626"/>
+      <circle id="dot-black" r="4.5" fill="#000000"/>
+    </defs>
+
+    <rect width="1150" height="560" fill="url(#grid)" />
+
+    <!-- 1. ARDUINO UNO R3 (CENTER) -->
+    <g id="arduino">
+      <rect x="420" y="45" width="280" height="470" rx="8" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+      <rect x="435" y="60" width="250" height="440" rx="4" fill="#0369a1" opacity="0.3"/>
+      <text x="560" y="88" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">ARDUINO UNO R3</text>
+      <text x="560" y="106" font-size="10" fill="#bae6fd" text-anchor="middle">ATmega328P Microcontroller</text>
+
+      <!-- Left Pins -->
+      <!-- D2 (Flame) -->
+      <rect x="408" y="140" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="440" y="153" font-size="10" font-weight="bold" fill="#ffffff">D2 (Flame Sensor D0)</text>
+
+      <!-- D5 (ENA) -->
+      <rect x="408" y="195" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="440" y="208" font-size="10" font-weight="bold" fill="#ffffff">D5 ~ (ENA PWM)</text>
+
+      <!-- D6 (ENB) -->
+      <rect x="408" y="240" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="440" y="253" font-size="10" font-weight="bold" fill="#ffffff">D6 ~ (ENB PWM)</text>
+
+      <!-- 5V Out -->
+      <rect x="408" y="360" width="24" height="16" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5" rx="2"/>
+      <text x="440" y="373" font-size="10.5" font-weight="bold" fill="#ffffff">5V (Regulated Out)</text>
+
+      <!-- GND -->
+      <rect x="408" y="420" width="24" height="16" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" rx="2"/>
+      <text x="440" y="433" font-size="10.5" font-weight="bold" fill="#ffffff">GND (Common)</text>
+
+      <!-- Right Pins -->
+      <!-- D7 (IN1) -->
+      <rect x="688" y="140" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="680" y="153" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="end">D7 (IN1 Motor L-Fwd)</text>
+
+      <!-- D8 (IN2) -->
+      <rect x="688" y="175" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="680" y="188" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="end">D8 (IN2 Motor L-Rev)</text>
+
+      <!-- D9 (IN3) -->
+      <rect x="688" y="210" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="680" y="223" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="end">D9 (IN3 Motor R-Fwd)</text>
+
+      <!-- D10 (IN4) -->
+      <rect x="688" y="245" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="680" y="258" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="end">D10 (IN4 Motor R-Rev)</text>
+
+      <!-- D11 (Servo) -->
+      <rect x="688" y="310" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="680" y="323" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="end">D11 ~ (Servo Signal)</text>
+
+      <!-- D12 (Relay) -->
+      <rect x="688" y="365" width="24" height="16" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" rx="2"/>
+      <text x="680" y="378" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="end">D12 (Relay Trigger IN)</text>
+
+      <rect x="525" y="430" width="70" height="50" rx="3" fill="#0f172a"/>
+      <text x="560" y="460" font-size="8" fill="#94a3b8" text-anchor="middle">ATmega328P</text>
+    </g>
+
+    <!-- 2. FLAME SENSOR MODULE (TOP LEFT) -->
+    <g id="flame">
+      <rect x="40" y="45" width="180" height="115" rx="6" fill="#f8fafc" stroke="#dc2626" stroke-width="2"/>
+      <rect x="40" y="45" width="180" height="24" rx="6" fill="#fee2e2"/>
+      <text x="130" y="62" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">IR FLAME SENSOR</text>
+
+      <circle cx="210" cy="90" r="5" fill="#dc2626"/>
+      <text x="200" y="94" font-size="10" font-weight="bold" fill="#334155" text-anchor="end">D0 Output</text>
+
+      <circle cx="210" cy="115" r="5" fill="#ef4444"/>
+      <text x="200" y="119" font-size="10" font-weight="bold" fill="#334155" text-anchor="end">VCC (5V)</text>
+
+      <circle cx="210" cy="140" r="5" fill="#1e293b"/>
+      <text x="200" y="144" font-size="10" font-weight="bold" fill="#334155" text-anchor="end">GND</text>
+    </g>
+
+    <!-- 3. BATTERY PACK (BOTTOM LEFT) -->
+    <g id="battery">
+      <rect x="40" y="400" width="190" height="115" rx="6" fill="#f8fafc" stroke="#059669" stroke-width="2"/>
+      <rect x="40" y="400" width="190" height="24" rx="6" fill="#d1fae5"/>
+      <text x="135" y="417" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">BATTERY PACK (7.4V - 8.4V)</text>
+      <text x="135" y="432" font-size="8.5" fill="#047857" text-anchor="middle">2x 18650 Li-ion Cells</text>
+
+      <circle cx="220" cy="460" r="5.5" fill="#dc2626"/>
+      <text x="210" y="464" font-size="10.5" font-weight="bold" fill="#dc2626" text-anchor="end">(+) Positive (7.4V)</text>
+
+      <circle cx="220" cy="495" r="5.5" fill="#0f172a"/>
+      <text x="210" y="499" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="end">(-) Negative (GND)</text>
+    </g>
+
+    <!-- 4. L298N MOTOR DRIVER (TOP RIGHT) -->
+    <g id="l298n">
+      <rect x="850" y="45" width="250" height="240" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="2.5"/>
+      <rect x="850" y="45" width="250" height="26" rx="8" fill="#dcfce7"/>
+      <text x="975" y="63" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">L298N DUAL MOTOR DRIVER</text>
+
+      <!-- Pins Left -->
+      <circle cx="860" cy="95" r="4.5" fill="#9333ea"/>
+      <text x="872" y="99" font-size="9" font-weight="bold" fill="#334155">ENA (Jumper Removed)</text>
+
+      <circle cx="860" cy="120" r="4.5" fill="#0284c7"/>
+      <text x="872" y="124" font-size="9" font-weight="bold" fill="#334155">IN1</text>
+
+      <circle cx="860" cy="145" r="4.5" fill="#0284c7"/>
+      <text x="872" y="149" font-size="9" font-weight="bold" fill="#334155">IN2</text>
+
+      <circle cx="860" cy="170" r="4.5" fill="#0284c7"/>
+      <text x="872" y="174" font-size="9" font-weight="bold" fill="#334155">IN3</text>
+
+      <circle cx="860" cy="195" r="4.5" fill="#0284c7"/>
+      <text x="872" y="199" font-size="9" font-weight="bold" fill="#334155">IN4</text>
+
+      <circle cx="860" cy="220" r="4.5" fill="#9333ea"/>
+      <text x="872" y="224" font-size="9" font-weight="bold" fill="#334155">ENB (Jumper Removed)</text>
+
+      <!-- Terminals Bottom -->
+      <rect x="870" y="240" width="160" height="35" fill="#1e293b" rx="4"/>
+      <circle cx="900" cy="257" r="4.5" fill="#dc2626"/>
+      <text x="900" y="270" font-size="7.5" fill="#ffffff" text-anchor="middle">+12V</text>
+
+      <circle cx="950" cy="257" r="4.5" fill="#64748b"/>
+      <text x="950" y="270" font-size="7.5" fill="#ffffff" text-anchor="middle">GND</text>
+
+      <circle cx="1000" cy="257" r="4.5" fill="#94a3b8"/>
+      <text x="1000" y="270" font-size="7.5" fill="#ffffff" text-anchor="middle">5V (NC)</text>
+
+      <!-- Motor Outputs -->
+      <text x="1090" y="130" font-size="9" font-weight="bold" fill="#0369a1" text-anchor="end">OUT1, OUT2 &rarr; Left M</text>
+      <text x="1090" y="180" font-size="9" font-weight="bold" fill="#0369a1" text-anchor="end">OUT3, OUT4 &rarr; Right M</text>
+    </g>
+
+    <!-- 5. SG90 SERVO MOTOR (MIDDLE RIGHT) -->
+    <g id="servo">
+      <rect x="850" y="300" width="220" height="75" rx="6" fill="#f8fafc" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="850" y="300" width="220" height="20" rx="6" fill="#fef3c7"/>
+      <text x="960" y="315" font-size="10" font-weight="bold" fill="#b45309" text-anchor="middle">SG90 SERVO MOTOR (NOZZLE)</text>
+
+      <circle cx="860" cy="335" r="4" fill="#f59e0b"/>
+      <text x="872" y="338" font-size="9" font-weight="bold" fill="#334155">Signal (Orange)</text>
+
+      <circle cx="860" cy="350" r="4" fill="#ef4444"/>
+      <text x="872" y="353" font-size="9" font-weight="bold" fill="#334155">VCC (Red)</text>
+
+      <circle cx="860" cy="365" r="4" fill="#78350f"/>
+      <text x="872" y="368" font-size="9" font-weight="bold" fill="#334155">GND (Brown)</text>
+    </g>
+
+    <!-- 6. 5V RELAY & PUMP (BOTTOM RIGHT) -->
+    <g id="relay">
+      <rect x="850" y="390" width="180" height="125" rx="6" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+      <rect x="850" y="390" width="180" height="20" rx="6" fill="#dbeafe"/>
+      <text x="940" y="405" font-size="10" font-weight="bold" fill="#1d4ed8" text-anchor="middle">5V 1-CH RELAY MODULE</text>
+
+      <!-- Relay Logic Pins -->
+      <circle cx="860" cy="425" r="4" fill="#16a34a"/>
+      <text x="872" y="428" font-size="8.5" font-weight="bold" fill="#334155">IN (Trigger)</text>
+
+      <circle cx="860" cy="442" r="4" fill="#ef4444"/>
+      <text x="872" y="445" font-size="8.5" font-weight="bold" fill="#334155">VCC (5V)</text>
+
+      <circle cx="860" cy="459" r="4" fill="#0f172a"/>
+      <text x="872" y="462" font-size="8.5" font-weight="bold" fill="#334155">GND</text>
+
+      <!-- Contacts -->
+      <rect x="865" y="475" width="150" height="30" fill="#334155" rx="3"/>
+      <circle cx="885" cy="490" r="3.5" fill="#cbd5e1"/>
+      <text x="885" y="501" font-size="7" fill="#ffffff" text-anchor="middle">NC</text>
+
+      <circle cx="940" cy="490" r="4" fill="#dc2626"/>
+      <text x="940" y="501" font-size="7.5" fill="#ffffff" font-weight="bold" text-anchor="middle">COM</text>
+
+      <circle cx="995" cy="490" r="4" fill="#dc2626"/>
+      <text x="995" y="501" font-size="7.5" fill="#ffffff" font-weight="bold" text-anchor="middle">NO</text>
+    </g>
+
+    <!-- DC Water Pump Box -->
+    <rect x="1050" y="420" width="80" height="60" rx="5" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="1090" y="442" font-size="8.5" font-weight="bold" fill="#0369a1" text-anchor="middle">WATER</text>
+    <text x="1090" y="455" font-size="8.5" font-weight="bold" fill="#0369a1" text-anchor="middle">PUMP</text>
+    <circle cx="1065" cy="470" r="3" fill="#dc2626"/>
+    <text x="1072" y="473" font-size="7" fill="#dc2626">(+)</text>
+    <circle cx="1115" cy="470" r="3" fill="#0f172a"/>
+    <text x="1108" y="473" font-size="7" fill="#0f172a">(-)</text>
+
+    <!-- ================= WIRE TRACES ================= -->
+    <!-- Flame D0 -> D2 -->
+    <path d="M 215 90 L 320 90 L 320 148 L 408 148" stroke="#dc2626" stroke-width="1.8" fill="none"/>
+
+    <!-- ENA (D5) & ENB (D6) -->
+    <path d="M 408 203 L 360 203 L 360 25 L 800 25 L 800 95 L 855 95" stroke="#9333ea" stroke-width="1.8" fill="none"/>
+    <path d="M 408 248 L 375 248 L 375 38 L 815 38 L 815 220 L 855 220" stroke="#9333ea" stroke-width="1.8" fill="none"/>
+
+    <!-- Direction Pins (D7 - D10) -->
+    <path d="M 712 148 L 760 148 L 760 120 L 855 120" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+    <path d="M 712 183 L 770 183 L 770 145 L 855 145" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+    <path d="M 712 218 L 780 218 L 780 170 L 855 170" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+    <path d="M 712 253 L 790 253 L 790 195 L 855 195" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+
+    <!-- Servo Signal (D11) -->
+    <path d="M 712 318 L 780 318 L 780 335 L 855 335" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+
+    <!-- Relay Trigger (D12) -->
+    <path d="M 712 373 L 770 373 L 770 425 L 855 425" stroke="#16a34a" stroke-width="1.8" fill="none"/>
+
+    <!-- +7.4V Bus to L298N and Relay COM -->
+    <path d="M 226 460 L 300 460 L 300 535 L 750 535 L 750 257 L 895 257" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+    <use href="#dot-red" x="300" y="460"/>
+    <path d="M 750 535 L 750 490 L 935 490" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+    <use href="#dot-red" x="750" y="535"/>
+
+    <!-- Relay NO to Pump (+) -->
+    <path d="M 995 494 L 995 515 L 1065 515 L 1065 474" stroke="#dc2626" stroke-width="2" fill="none"/>
+
+    <!-- 5V Distribution -->
+    <path d="M 408 368 L 270 368 L 270 115 L 215 115" stroke="#f97316" stroke-width="2" fill="none"/>
+    <use href="#dot" x="270" y="368"/>
+    <!-- 5V to Servo & Relay -->
+    <path d="M 270 368 L 270 380 L 820 380 L 820 350 L 855 350" stroke="#f97316" stroke-width="2" fill="none"/>
+    <path d="M 820 380 L 820 442 L 855 442" stroke="#f97316" stroke-width="2" fill="none"/>
+    <use href="#dot" x="820" y="380"/>
+
+    <!-- Common Ground Bus -->
+    <path d="M 408 428 L 250 428 L 250 495 L 226 495" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+    <!-- Flame GND -->
+    <path d="M 215 140 L 250 140 L 250 428" stroke="#0f172a" stroke-width="2" fill="none"/>
+    <use href="#dot-black" x="250" y="140"/>
+    <!-- L298N GND to Servo GND to Relay GND to Pump (-) -->
+    <path d="M 950 262 L 950 285 L 835 285 L 835 365 L 855 365" stroke="#0f172a" stroke-width="2" fill="none"/>
+    <path d="M 835 365 L 835 459 L 855 459" stroke="#0f172a" stroke-width="2" fill="none"/>
+    <path d="M 835 459 L 835 550 L 330 550 L 330 495 L 250 495" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+    <use href="#dot-black" x="835" y="365"/>
+    <use href="#dot-black" x="835" y="459"/>
+    <!-- Pump (-) to GND Bus -->
+    <path d="M 1115 474 L 1115 550" stroke="#0f172a" stroke-width="2" fill="none"/>
+    <use href="#dot-black" x="1115" y="550"/>
+
+    <!-- Legend Box -->
+    <rect x="40" y="180" width="180" height="95" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="50" y="196" font-size="9" font-weight="bold" fill="#0f172a">WIRE COLOR CODE</text>
+    <line x1="50" y1="210" x2="75" y2="210" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="82" y="213" font-size="8" fill="#334155">+7.4V Battery Positive</text>
+    <line x1="50" y1="225" x2="75" y2="225" stroke="#f97316" stroke-width="2"/>
+    <text x="82" y="228" font-size="8" fill="#334155">+5V Regulated (Arduino)</text>
+    <line x1="50" y1="240" x2="75" y2="240" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="82" y="243" font-size="8" fill="#334155">GND (Common Ground)</text>
+    <line x1="50" y1="255" x2="75" y2="255" stroke="#9333ea" stroke-width="1.8"/>
+    <text x="82" y="258" font-size="8" fill="#334155">PWM Speed (ENA/ENB)</text>
+  </svg>
+</div>
+
+<div class="doc-footer">
+  <span>Fire Extinguisher Robot &bull; Sheet 1: Master Vector Schematic</span>
+  <span>Arduino Uno R3 &bull; L298N &bull; SG90 &bull; Opto-Relay</span>
+  <span>Page 1 of 2</span>
+</div>
+
+<!-- ================= PAGE 2: PINOUT MATRIX & RULES ================= -->
+<div class="page-break"></div>
+
+<div class="header-bar" style="margin-bottom:8px;">
+  <div>
+    <h1>ELECTRICAL INTERCONNECTION MATRIX &amp; SPECIFICATIONS</h1>
+    <div class="subtitle">Complete Netlist, Terminal Mapping, Power Architecture, and Guardrails</div>
+  </div>
+  <div class="header-pills">
+    <span class="pill">Speed: 200 PWM</span>
+    <span class="pill">Hold-Down: 2000 ms</span>
+    <span class="pill">Sweep: 0° - 180°</span>
+  </div>
+</div>
+
+<h2>1. Pin-to-Pin Master Connection Netlist</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Arduino Uno Pin</th>
+      <th>Connected Subsystem</th>
+      <th>Device Terminal</th>
+      <th>Signal Type</th>
+      <th>Electrical Characteristics &amp; Function</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Pin D2</strong></td>
+      <td>IR Flame Sensor (LM393)</td>
+      <td><code>D0</code></td>
+      <td>Digital Input</td>
+      <td>Active LOW (0V when flame detected, 5V when clear)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D5 (PWM)</strong></td>
+      <td>L298N Motor Driver</td>
+      <td><code>ENA</code></td>
+      <td>PWM Output</td>
+      <td>Left Motors Speed control (Timer 0, 0–255 duty cycle, Jumper OFF)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D6 (PWM)</strong></td>
+      <td>L298N Motor Driver</td>
+      <td><code>ENB</code></td>
+      <td>PWM Output</td>
+      <td>Right Motors Speed control (Timer 0, 0–255 duty cycle, Jumper OFF)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D7</strong></td>
+      <td>L298N Motor Driver</td>
+      <td><code>IN1</code></td>
+      <td>Digital Output</td>
+      <td>Left Motor Forward (HIGH = Forward rotation)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D8</strong></td>
+      <td>L298N Motor Driver</td>
+      <td><code>IN2</code></td>
+      <td>Digital Output</td>
+      <td>Left Motor Reverse (LOW during forward drive)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D9</strong></td>
+      <td>L298N Motor Driver</td>
+      <td><code>IN3</code></td>
+      <td>Digital Output</td>
+      <td>Right Motor Forward (HIGH = Forward rotation)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D10</strong></td>
+      <td>L298N Motor Driver</td>
+      <td><code>IN4</code></td>
+      <td>Digital Output</td>
+      <td>Right Motor Reverse (LOW during forward drive)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D11 (PWM)</strong></td>
+      <td>SG90 Micro Servo</td>
+      <td><code>Signal</code> (Orange)</td>
+      <td>PWM Output</td>
+      <td>50 Hz PWM position pulse (Timer 1, 0° to 180° sweep)</td>
+    </tr>
+    <tr>
+      <td><strong>Pin D12</strong></td>
+      <td>1-Channel 5V Relay</td>
+      <td><code>IN</code></td>
+      <td>Digital Output</td>
+      <td>Active LOW coil trigger (LOW energizes relay &amp; turns pump ON)</td>
+    </tr>
+    <tr>
+      <td><strong>5V Pin</strong></td>
+      <td>Sensors, Servo, Relay</td>
+      <td><code>VCC</code></td>
+      <td>5V DC Bus</td>
+      <td>Onboard linear regulator output (powers logic circuits)</td>
+    </tr>
+    <tr>
+      <td><strong>GND Pin</strong></td>
+      <td>All Components + Battery</td>
+      <td><code>GND</code> / <code>(-)</code></td>
+      <td>Common Ground</td>
+      <td>Mandatory 0V system-wide reference bus</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="grid-2col">
+  <div class="card">
+    <h3>Power Bus Hierarchy</h3>
+    <p style="margin-bottom:4px;"><strong>High-Current Rail (+7.4V to +8.4V):</strong></p>
+    <ul style="margin:0 0 6px 0; padding-left:18px; font-size:8pt;">
+      <li>Supplied directly by 2x 18650 Li-ion battery pack.</li>
+      <li>Feeds the L298N <code>+12V</code> power input to drive chassis motors.</li>
+      <li>Feeds the Relay <code>COM</code> terminal to power the DC water pump.</li>
+    </ul>
+    <p style="margin-bottom:4px;"><strong>Regulated Logic Rail (+5.0V):</strong></p>
+    <ul style="margin:0; padding-left:18px; font-size:8pt;">
+      <li>Supplied by Arduino Uno 5V regulator output.</li>
+      <li>Powers the optical IR flame sensor comparator, SG90 servo motor logic, and optocoupled relay coil.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Critical Hardware Rules</h3>
+    <div class="callout warning" style="margin:0 0 6px 0;">
+      <strong>1. Remove ENA / ENB Jumpers:</strong>
+      Physically unseat both black shunt jumper caps from the L298N driver. Leaving them connected overrides Arduino speed control and drives the motors at fixed full voltage.
+    </div>
+    <div class="callout danger" style="margin:0;">
+      <strong>2. Dry Relay Contact Wiring:</strong>
+      A relay provides no internal voltage! It is purely an open/close gate. Always wire: <code>Battery (+)</code> &rarr; <code>Relay COM</code> &rarr; <code>Relay NO</code> &rarr; <code>Pump Red (+)</code>. The <code>Pump Black (-)</code> returns directly to the Battery Negative.
+    </div>
+  </div>
+</div>
+
+<div class="doc-footer">
+  <span>Fire Extinguisher Robot &bull; Sheet 2: Technical Interconnection Matrix</span>
+  <span>Arduino Uno R3 &bull; L298N &bull; SG90 &bull; Opto-Relay</span>
+  <span>Page 2 of 2</span>
+</div>
+
+</body>
+</html>
